@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Nemo Finance",
+    "slug": "nemo-finance",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-font",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow Nemo Finance to record audio for voice transcription."
+        }
+      ]
+    ]
+  }
+}

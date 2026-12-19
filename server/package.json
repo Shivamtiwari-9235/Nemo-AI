@@ -1,0 +1,20 @@
+{
+  "name": "nemo-finance-server",
+  "version": "1.0.0",
+  "description": "Node.js + Express backend for Nemo AI Personal Finance Companion",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test tests/foundation.test.js tests/phase2.test.js tests/phase3.test.js tests/phase4.test.js tests/phase5.test.js tests/voice.test.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.10.0",
+    "@supabase/supabase-js": "^2.120.1",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5"
+  }
+}
