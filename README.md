@@ -52,34 +52,7 @@ Nemo Finance is a hackathon-ready mobile prototype with guided setup, budgets an
 
 There is no root `package.json`; install, test, and run each app from its own directory.
 
-## Environment Variables
 
-Create `server/.env` locally. Never commit it, put server secrets in the mobile app, or paste real keys into documentation. The repository currently has no `.env.example`; use the following placeholder-only template and replace placeholders on your machine:
-
-```dotenv
-PORT=5000
-NODE_ENV=development
-CORS_ORIGIN=http://localhost:8081
-
-SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
-SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
-SUPABASE_SERVICE_ROLE_KEY=YOUR_SUPABASE_SERVICE_ROLE_KEY
-
-GEMINI_API_KEY=YOUR_GEMINI_API_KEY
-GEMINI_MODEL=gemini-3.5-flash-lite
-GEMINI_FALLBACK_MODEL=gemini-3.1-flash-lite
-GROQ_API_KEY=YOUR_GROQ_API_KEY
-```
-
-`SUPABASE_URL` and `SUPABASE_ANON_KEY` are required to start the backend. `SUPABASE_SERVICE_ROLE_KEY` and `GEMINI_API_KEY` are required for chat and statement services. `GROQ_API_KEY` is required for voice transcription. `PORT` defaults to `5000`, `NODE_ENV` defaults to `development`, `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite`, and the chat fallback defaults to `gemini-3.1-flash-lite`. `CORS_ORIGIN` accepts comma-separated origins; configure it for the client origin in production.
-
-Create `client/.env` with the API base URL:
-
-```dotenv
-EXPO_PUBLIC_API_URL=http://localhost:5000/api
-```
-
-For Expo Go on a physical phone, use the computer's reachable LAN address instead of `localhost`. For a live build, set this to the deployed HTTPS API URL (including `/api`) before bundling. `EXPO_PUBLIC_API_URL` is embedded in the client and must not contain secrets.
 
 ## Local Setup
 
@@ -111,26 +84,7 @@ For Expo Go on a physical phone, use the computer's reachable LAN address instea
    npm test
    ```
 
-## API Overview
 
-All routes are mounted under `/api`. Protected routes require `Authorization: Bearer <supabase_access_token>`. Responses use `{ "ok": true, "data": ... }` on success and a structured `error` object on failure.
-
-| Area | Routes |
-| --- | --- |
-| Health | `GET /health`, `GET /health/db` |
-| Authentication | Public: `POST /auth/signup`, `POST /auth/login`. Protected: `POST /auth/logout`, `GET /auth/me`. |
-| Profile and onboarding | `GET/PATCH /profile`; `GET/PATCH /onboarding/progress`. |
-| Financial setup | `GET/POST /income`, `PATCH/DELETE /income/:id`; `GET/POST /expenses/estimates`, `PATCH/DELETE /expenses/estimates/:id`; `GET/POST/PATCH /financial-snapshot`; `GET/POST /commitments`, `PATCH/DELETE /commitments/:id`. |
-| Transactions | `GET/POST /transactions`, `GET/PUT/PATCH/DELETE /transactions/:id`. |
-| Budgets and goals | `GET/POST /budgets`, `PUT/PATCH/DELETE /budgets/:id`; `GET/POST /goals`, `PUT/PATCH/DELETE /goals/:id`. |
-| Dashboard | `GET /dashboard`, `/dashboard/summary`, `/dashboard/budgets`, `/dashboard/goals`, `/dashboard/commitments`, and `/dashboard/trends`. |
-| Statements | `GET/POST /statements`; `GET /statements/:id`; `PATCH /statements/:id/review`; `POST /statements/:id/confirm`; `DELETE /statements/:id` to discard. |
-| Nemo Chat | `GET /chat/conversations`, `GET /chat/conversations/:id`, `POST /chat/messages`, `DELETE /chat/conversations/:id`. |
-| Voice transcription | `POST /voice/transcribe` with an audio file in multipart field `file`; returns `{ "text": "..." }` in the success envelope. |
-
-Health and signup/login routes are public; other routes require a bearer token. Statement PDFs and voice audio are uploaded as multipart form data.
-
-## Deployment Notes
 
 ### Backend (for example, Render)
 
